@@ -1,26 +1,46 @@
 {
   "Author": "OBS Recording Timer",
   "Name": "OBS Recording Timer",
-  "Description": "Tempo real de gravação do OBS, com indicação de pausa.",
+  "Description": "Live OBS recording time with pause status and English or Portuguese display.",
   "Icon": "resources/icon.svg",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Category": "OBS Recording Timer",
   "CategoryIcon": "resources/icon.svg",
   "UUID": "com.ulanzi.ulanzistudio.obsrecordingtimer",
   "Type": "JavaScript",
   "CodePath": "plugin/app.html",
-  "Actions": [{
-    "Name": "Tempo de gravação",
-    "UUID": "com.ulanzi.ulanzistudio.obsrecordingtimer.timer",
-    "Icon": "resources/icon.svg",
-    "PropertyInspectorPath": "property-inspector/inspector.html",
-    "Tooltip": "Duração da gravação do OBS",
-    "States": [{"Name": "Contador", "Image": "resources/icon.svg"}],
-    "DisableAutomaticStates": true,
-    "SupportedInMultiActions": false,
-    "Controllers": ["Keypad"],
-    "Devices": []
-  }],
-  "OS": [{"Platform": "windows", "MinimumVersion": "10"}, {"Platform": "mac", "MinimumVersion": "10.11"}],
-  "Software": {"MinVersion": "3.0.11"}
+  "Actions": [
+    {
+      "Name": "Recording time",
+      "UUID": "com.ulanzi.ulanzistudio.obsrecordingtimer.timer",
+      "Icon": "resources/icon.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "Tooltip": "OBS recording duration",
+      "States": [
+        {
+          "Name": "Timer",
+          "Image": "resources/icon.svg"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    }
+  ],
+  "Software": {
+    "MinVersion": "3.0.11"
+  }
 }

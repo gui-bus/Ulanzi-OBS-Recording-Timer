@@ -1,0 +1,9 @@
+{
+  "Description": "Tempo de gravação do OBS com indicação de pausa e idiomas inglês e português.",
+  "Actions": [
+    {
+      "Name": "Tempo de gravação",
+      "Tooltip": "Duração da gravação do OBS"
+    }
+  ]
+}

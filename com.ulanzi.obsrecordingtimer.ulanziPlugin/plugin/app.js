@@ -10,7 +10,10 @@ function draw(context, value, config) {
   let size = config.fontSize;
   do { c.font = `bold ${size--}px ${config.font}`; } while (c.measureText(value.time).width > 136 && size > 12);
   c.fillText(value.time,72,76);
-  c.fillStyle = config[value.kind]; c.font = '16px Arial'; c.fillText(value.label,72,111);
+  c.fillStyle = config[value.kind];
+  size = 16;
+  do { c.font = `${size--}px Arial`; } while (c.measureText(value.label).width > 136 && size > 10);
+  c.fillText(value.label,72,111);
   $UD.setBaseDataIcon(context,canvas.toDataURL('image/png'));
 }
 function configure(message) {
