@@ -1,6 +1,6 @@
 # OBS Recording Timer for Ulanzi
 
-[English](README.md) | [Português](README.pt-BR.md)
+[English](README.md) | [Portuguese](README.pt-BR.md)
 
 Keep your OBS recording time on a Ulanzi D200X key while you record. See the elapsed time and recording status at a glance, without switching windows.
 
@@ -21,7 +21,7 @@ You need **Ulanzi Studio 3.0.11 or later** and **OBS with WebSocket v5 enabled**
    ```
 
 4. Copy the extracted **`com.ulanzi.obsrecordingtimer.ulanziPlugin`** folder into that `Plugins` folder.
-5. Open Ulanzi Studio. Find **OBS Recording Timer** in the action list and drag **Tempo de gravação** onto an empty key.
+5. Open Ulanzi Studio. Find **OBS Recording Timer** in the action list and drag **Recording time** onto an empty key.
 6. Follow the OBS setup instructions below to connect the timer.
 
 The installed folder should contain `manifest.json` directly inside it:
@@ -51,6 +51,8 @@ The script extracts and copies the plugin for you. When updating an existing ins
 
 ## Connect to OBS
 
+This guide uses English translations of the controls and status labels. The current plugin interface is in Portuguese.
+
 1. In OBS, open **Tools → WebSocket Server Settings**.
 2. Enable the WebSocket server. Note the **server port** and **password** shown in its connection information.
 3. Select the timer key in Ulanzi Studio and enter:
@@ -61,7 +63,7 @@ The script extracts and copies the plugin for you. When updating an existing ins
    | **Port** | Your OBS WebSocket port, usually `4455` |
    | **WebSocket password** | Your OBS WebSocket password |
 
-4. Click **Salvar e conectar** (Save and connect).
+4. Click **Save and connect**.
 5. Start recording using OBS or your existing controls. The key will show the recording time.
 
 Enter only a hostname or IP address in the address field, without `ws://` or a port. For OBS on another computer, use that computer's address and allow access to the WebSocket port on your local network.
@@ -70,26 +72,26 @@ Enter only a hostname or IP address in the address field, without `ws://` or a p
 
 | Status | Display | Indicator |
 | --- | --- | --- |
-| Ready | `00:00:00` · Em espera | Gray |
-| Recording | `01:20:23` · Gravando | Red |
-| Paused | `01:20:23` · Pausado | Yellow |
-| Disconnected | `--:--:--` · Sem conexão | Gray |
-| Incorrect password | `--:--:--` · Senha inválida | Gray |
+| Ready | `00:00:00` · Idle | Gray |
+| Recording | `01:20:23` · Recording | Red |
+| Paused | `01:20:23` · Paused | Yellow |
+| Disconnected | `--:--:--` · Disconnected | Gray |
+| Incorrect password | `--:--:--` · Invalid password | Gray |
 
 The timer reads the recording timecode directly from OBS once per second. It follows the pause state supplied by OBS and resets to `00:00:00` when recording stops. It reconnects automatically after a disconnection.
 
-The current settings interface and status labels are in Portuguese. Pressing the timer key has no effect on the recording.
+Pressing the timer key has no effect on the recording.
 
 ## Appearance
 
 Select the timer key in Ulanzi Studio to customize:
 
-- **Fonte:** monospace, Arial, or Verdana.
-- **Tamanho do contador:** timer font size, from 16 to 34.
-- **Fundo / Texto:** background and timer text colors.
-- **Gravando / Pausado / Em espera:** recording, paused, and idle colors.
+- **Font:** monospace, Arial, or Verdana.
+- **Timer font size:** timer font size, from 16 to 34.
+- **Background / Text:** background and timer text colors.
+- **Recording / Paused / Idle:** recording, paused, and idle colors.
 
-Click **Salvar e conectar** to apply your changes. Text is automatically resized when needed to fit the key.
+Click **Save and connect** to apply your changes. Text is automatically resized when needed to fit the key.
 
 ## Troubleshooting
 
@@ -97,9 +99,9 @@ Click **Salvar e conectar** to apply your changes. Text is automatically resized
 | --- | --- |
 | The plugin is missing from the action list | Fully close and reopen Ulanzi Studio. Check that `manifest.json` is directly inside the installed plugin folder and that your Studio version is 3.0.11 or later. |
 | The `Plugins` folder does not exist | Install and open Ulanzi Studio first, then check the path again. |
-| **Sem conexão** | Check that OBS is open, its WebSocket server is enabled, and the address and port match the OBS settings. |
-| **Senha inválida** | Copy the WebSocket password from OBS again and click **Salvar e conectar**. |
-| **Erro no OBS** | Check the OBS WebSocket server settings and wait for the automatic reconnection. |
+| **Disconnected** | Check that OBS is open, its WebSocket server is enabled, and the address and port match the OBS settings. |
+| **Invalid password** | Copy the WebSocket password from OBS again and click **Save and connect**. |
+| **OBS error** | Check the OBS WebSocket server settings and wait for the automatic reconnection. |
 | The timer updates with a small delay | The display refreshes once per second. |
 | Pressing the key does nothing | The timer is a display; use your existing buttons to control OBS. |
 
