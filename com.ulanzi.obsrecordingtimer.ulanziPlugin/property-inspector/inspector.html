@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tempo de gravação</title>
+<style>body{background:#202124;color:#eee;font:13px Arial;padding:14px}label{display:block;margin:12px 0 5px}input,select,button{box-sizing:border-box;width:100%;padding:8px;background:#303238;color:#fff;border:1px solid #555;border-radius:5px}input[type=color]{height:34px}button{margin-top:18px;cursor:pointer;background:#335eb1}p{line-height:1.5;color:#b9bec9}.colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}#saved{color:#91d4a4}</style></head><body>
+<h3>Tempo de gravação do OBS</h3><p>No OBS: Ferramentas → Configurações do servidor WebSocket. Ative o servidor e informe os dados abaixo.</p>
+<form id="settings">
+<label for="host">Endereço do OBS</label><input id="host" name="host" value="127.0.0.1" required placeholder="127.0.0.1">
+<label for="port">Porta</label><input id="port" name="port" type="number" min="1" max="65535" value="4455" required>
+<label for="password">Senha do WebSocket</label><input id="password" name="password" type="password" autocomplete="off">
+<label for="font">Fonte</label><select id="font" name="font"><option value="monospace">Monoespaçada</option><option>Arial</option><option>Verdana</option></select>
+<label for="fontSize">Tamanho do contador</label><input id="fontSize" name="fontSize" type="number" min="16" max="34" value="25">
+<div class="colors"><div><label for="background">Fundo</label><input id="background" name="background" type="color" value="#101318"></div><div><label for="text">Texto</label><input id="text" name="text" type="color" value="#ffffff"></div><div><label for="recording">Gravando</label><input id="recording" name="recording" type="color" value="#ff4545"></div><div><label for="paused">Pausado</label><input id="paused" name="paused" type="color" value="#ffc247"></div><div><label for="idle">Em espera</label><input id="idle" name="idle" type="color" value="#a3adba"></div></div>
+<button type="submit">Salvar e conectar</button><p id="saved" role="status"></p></form>
+<p>A senha é armazenada nas configurações locais do Ulanzi Studio. Este botão é apenas um visor: pressioná-lo não altera a gravação.</p>
+<script src="../libs/js/constants.js"></script><script src="../libs/js/eventEmitter.js"></script><script src="../libs/js/timers.js"></script><script src="../libs/js/utils.js"></script><script src="../libs/js/ulanziApi.js"></script><script src="../plugin/obs.js"></script><script src="inspector.js"></script></body></html>

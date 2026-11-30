@@ -1,0 +1,26 @@
+{
+  "Author": "OBS Recording Timer",
+  "Name": "OBS Recording Timer",
+  "Description": "Tempo real de gravação do OBS, com indicação de pausa.",
+  "Icon": "resources/icon.svg",
+  "Version": "1.0.0",
+  "Category": "OBS Recording Timer",
+  "CategoryIcon": "resources/icon.svg",
+  "UUID": "com.ulanzi.ulanzistudio.obsrecordingtimer",
+  "Type": "JavaScript",
+  "CodePath": "plugin/app.html",
+  "Actions": [{
+    "Name": "Tempo de gravação",
+    "UUID": "com.ulanzi.ulanzistudio.obsrecordingtimer.timer",
+    "Icon": "resources/icon.svg",
+    "PropertyInspectorPath": "property-inspector/inspector.html",
+    "Tooltip": "Duração da gravação do OBS",
+    "States": [{"Name": "Contador", "Image": "resources/icon.svg"}],
+    "DisableAutomaticStates": true,
+    "SupportedInMultiActions": false,
+    "Controllers": ["Keypad"],
+    "Devices": []
+  }],
+  "OS": [{"Platform": "windows", "MinimumVersion": "10"}, {"Platform": "mac", "MinimumVersion": "10.11"}],
+  "Software": {"MinVersion": "3.0.11"}
+}
