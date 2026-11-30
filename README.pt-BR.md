@@ -8,7 +8,7 @@ O botão funciona como visor do tempo. Seus botões atuais de gravar e pausar co
 
 ## Baixar e instalar
 
-**[Baixar OBS Recording Timer para Windows](https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer/releases/latest/download/OBS-Recording-Timer-1.0.0.zip)**
+**[Baixar OBS Recording Timer para Windows](https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer/releases/latest/download/OBS-Recording-Timer-1.1.0.zip)**
 
 Você precisa do **Ulanzi Studio 3.0.11 ou superior** e do **OBS com o servidor WebSocket v5 habilitado**.
 
@@ -21,7 +21,7 @@ Você precisa do **Ulanzi Studio 3.0.11 ou superior** e do **OBS com o servidor 
    ```
 
 4. Copie a pasta extraída **`com.ulanzi.obsrecordingtimer.ulanziPlugin`** para dentro dessa pasta `Plugins`.
-5. Abra o Ulanzi Studio. Procure **OBS Recording Timer** na lista de ações e arraste **Tempo de gravação** para um botão vazio.
+5. Abra o Ulanzi Studio. Procure **OBS Recording Timer** na lista de ações e arraste a ação do timer para um botão vazio.
 6. Siga a configuração do OBS abaixo para conectar o timer.
 
 A pasta instalada deve conter o arquivo `manifest.json` diretamente dentro dela:
@@ -53,7 +53,7 @@ O script extrai e copia o plugin automaticamente. Ao atualizar uma instalação 
 
 1. No OBS, abra **Ferramentas → Configurações do servidor WebSocket**.
 2. Habilite o servidor WebSocket. Confira a **porta** e a **senha** nas informações de conexão.
-3. Selecione o botão do timer no Ulanzi Studio e preencha:
+3. Selecione o botão do timer no Ulanzi Studio. Em **Language**, escolha **Português (Brasil)** e preencha:
 
    | Campo | Valor |
    | --- | --- |
@@ -76,14 +76,23 @@ Informe apenas o nome ou IP do computador no endereço, sem `ws://` e sem a port
 | Desconectado | `--:--:--` · Sem conexão | Cinza |
 | Senha incorreta | `--:--:--` · Senha inválida | Cinza |
 
+A tabela acima mostra os textos em português. Os textos do visor acompanham o idioma escolhido em cada botão.
+
 O timer consulta o tempo diretamente no OBS a cada segundo. Ele acompanha o estado de pausa fornecido pelo OBS e volta a `00:00:00` quando a gravação termina. A reconexão após uma desconexão é automática.
 
 Pressionar o botão do timer não altera a gravação.
+
+## Idioma
+
+Selecione **English** ou **Português (Brasil)** no campo de idioma das configurações do botão. A interface muda imediatamente. Clique em **Salvar e conectar** para salvar a escolha e atualizar os textos do visor.
+
+O idioma é salvo separadamente para cada botão. Botões já configurados na versão 1.0.0 continuam em português e mantêm conexão e aparência. Novos botões começam em inglês. O nome da ação na lista do Ulanzi Studio acompanha o idioma do aplicativo quando disponível; o seletor controla o visor e as configurações do botão.
 
 ## Aparência
 
 Selecione o botão no Ulanzi Studio para personalizar:
 
+- **Idioma:** inglês ou português do Brasil.
 - **Fonte:** monoespaçada, Arial ou Verdana.
 - **Tamanho do contador:** tamanho do tempo, entre 16 e 34.
 - **Fundo / Texto:** cores do fundo e do tempo.
@@ -124,6 +133,8 @@ git clone https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer.git
 cd Ulanzi-OBS-Recording-Timer
 ```
 
+As traduções do visor e das configurações ficam em `plugin/i18n.js`.
+
 O plugin usa HTML e JavaScript. O SDK Ulanzi já está incluído em `libs/`; não é necessário instalar dependências.
 
 | Caminho | Função |
@@ -142,7 +153,7 @@ npm test
 npm run build
 ```
 
-O build funciona no Windows e gera `dist/OBS-Recording-Timer-1.0.0.zip` e `dist/install.ps1`. Para instalar a partir do código-fonte:
+O build funciona no Windows e gera `dist/OBS-Recording-Timer-1.1.0.zip` e `dist/install.ps1`. Para instalar a partir do código-fonte:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
