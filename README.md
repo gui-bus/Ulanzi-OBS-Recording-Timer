@@ -57,9 +57,9 @@ The script extracts and copies the plugin for you. When updating an existing ins
 
    | Plugin field | Value |
    | --- | --- |
-   | **Endereço do OBS** | `127.0.0.1` when OBS runs on the same computer |
-   | **Porta** | Your OBS WebSocket port, usually `4455` |
-   | **Senha do WebSocket** | Your OBS WebSocket password |
+   | **OBS address** | `127.0.0.1` when OBS runs on the same computer |
+   | **Port** | Your OBS WebSocket port, usually `4455` |
+   | **WebSocket password** | Your OBS WebSocket password |
 
 4. Click **Salvar e conectar** (Save and connect).
 5. Start recording using OBS or your existing controls. The key will show the recording time.
