@@ -1,85 +1,30 @@
 # OBS Recording Timer for Ulanzi
 
-[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+[English](README.md) | [Português](README.pt-BR.md)
 
-Display your OBS recording duration directly on a Ulanzi D200X key, so you can monitor long recording sessions without switching back to OBS.
+Keep your OBS recording time on a Ulanzi D200X key while you record. See the elapsed time and recording status at a glance, without switching windows.
 
-**This key is a display only. Pressing it does not start, stop, pause, or resume a recording.** Keep using your existing recording controls.
+The key is a timer display. Your existing record and pause buttons continue to control OBS.
 
-## What it looks like
+## Download and install
 
-| OBS state | Time example | Button label | Indicator |
-| --- | --- | --- | --- |
-| Connected, not recording | `00:00:00` | Em espera | Gray |
-| Recording | `01:20:23` | Gravando | Red |
-| Paused | `01:20:23` | Pausado | Yellow |
-| Disconnected | `--:--:--` | Sem conexão | Gray |
-| Authentication rejected | `--:--:--` | Senha inválida | Gray |
+**[Download OBS Recording Timer for Windows](https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer/releases/latest/download/OBS-Recording-Timer-1.0.0.zip)**
 
-The current plugin interface and button labels are in Portuguese. This English guide explains the labels used in the app.
+You need **Ulanzi Studio 3.0.11 or later** and **OBS with WebSocket v5 enabled**.
 
-## Features
+1. Download the ZIP using the link above and extract it.
+2. Fully close Ulanzi Studio, including its icon in the Windows system tray.
+3. Press **Win + R**, paste this path, and press **Enter**:
 
-- Recording duration in `HH:MM:SS`, read from OBS rather than calculated by a separate stopwatch.
-- Status polling once per second and refresh requests on OBS recording state changes.
-- Recording and pause indicators, with configurable colors.
-- Automatic reconnection attempts every three seconds after a disconnection.
-- OBS WebSocket v5 authentication support.
-- Configurable background, timer text, status colors, font, and font size.
-- Automatic text fitting to the button width.
-- Independent settings and OBS connection for each key instance.
-- No external service, subscription, or separate background program required.
+   ```text
+   %APPDATA%\Ulanzi\UlanziDeck\Plugins
+   ```
 
-Stopping a recording resets the display to `00:00:00`. A disconnected key shows dashes instead of leaving an outdated duration on screen. Milliseconds are omitted from the OBS timecode; the display refresh interval means a short update delay is normal.
+4. Copy the extracted **`com.ulanzi.obsrecordingtimer.ulanziPlugin`** folder into that `Plugins` folder.
+5. Open Ulanzi Studio. Find **OBS Recording Timer** in the action list and drag **Tempo de gravação** onto an empty key.
+6. Follow the OBS setup instructions below to connect the timer.
 
-## Requirements and compatibility
-
-| Component | Requirement / status |
-| --- | --- |
-| Device | Confirmed working by the user on a Ulanzi D200X |
-| Ulanzi Studio | Manifest minimum: 3.0.11, matching the SDK compatibility baseline |
-| OBS | OBS WebSocket v5 server enabled; default port `4455` |
-| Installation | Windows installer included |
-| Node.js / npm | Only needed for development commands, not normal use |
-
-Other Ulanzi devices are not filtered out by the manifest, but have not been validated. The manifest also declares macOS support; this repository provides no macOS installer and macOS has not been tested. The confirmed installation path below is for Windows.
-
-## Install on Windows
-
-### Option A: download the source code
-
-1. Download this repository using **Code → Download ZIP**, then extract it. Alternatively, clone it with Git.
-2. Fully exit Ulanzi Studio, including its tray icon near the Windows clock.
-3. Open PowerShell in the extracted repository folder.
-4. Run:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
-```
-
-The installer copies the plugin into:
-
-```text
-%APPDATA%\Ulanzi\UlanziDeck\Plugins\com.ulanzi.obsrecordingtimer.ulanziPlugin
-```
-
-It does not assign a physical key or change existing button assignments. If that plugin folder already exists, the installer makes a timestamped backup before copying the new files.
-
-### Option B: use a packaged release
-
-If the repository maintainer has published release assets, download **both** `OBS-Recording-Timer-1.0.0.zip` and `install.ps1` into the same folder. Open PowerShell in that folder and run:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-You do not need to extract the plugin ZIP first. This is a standard ZIP and a folder-copy installer, not a Ulanzi Marketplace package. Do not rely on importing the ZIP through the app's extension import dialog.
-
-### Option C: copy the plugin manually
-
-Copy the entire `com.ulanzi.obsrecordingtimer.ulanziPlugin` folder into `%APPDATA%\Ulanzi\UlanziDeck\Plugins`.
-
-The resulting structure must be:
+The installed folder should contain `manifest.json` directly inside it:
 
 ```text
 Plugins/
@@ -92,123 +37,125 @@ Plugins/
     └── SDK-LICENSE.txt
 ```
 
-Keep `manifest.json` directly inside the plugin folder, without an extra nested copy of that folder.
+Use the downloadable ZIP from [Releases](https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer/releases). Installation is done by copying the folder; this ZIP is not a Marketplace import package.
 
-## Configure OBS and add the key
+### Install with PowerShell
 
-1. Open OBS and go to **Tools → WebSocket Server Settings**. In Portuguese: **Ferramentas → Configurações do servidor WebSocket**.
-2. Enable the WebSocket server, note the port, and obtain the server password from its connection information. Keep authentication enabled if you use a password.
-3. Open Ulanzi Studio again.
-4. Find the **OBS Recording Timer** category in the action list.
-5. Drag **Tempo de gravação** onto an empty key.
-6. Select that key and enter the connection details:
+Alternatively, download [install.ps1](https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer/releases/latest/download/install.ps1) into the same folder as the ZIP. Close Ulanzi Studio, open PowerShell in that folder, and run:
 
-| Field in the plugin | Meaning | Same-computer example |
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+The script extracts and copies the plugin for you. When updating an existing installation, it also creates a timestamped backup. Reopen Ulanzi Studio afterward.
+
+## Connect to OBS
+
+1. In OBS, open **Tools → WebSocket Server Settings**.
+2. Enable the WebSocket server. Note the **server port** and **password** shown in its connection information.
+3. Select the timer key in Ulanzi Studio and enter:
+
+   | Plugin field | Value |
+   | --- | --- |
+   | **Endereço do OBS** | `127.0.0.1` when OBS runs on the same computer |
+   | **Porta** | Your OBS WebSocket port, usually `4455` |
+   | **Senha do WebSocket** | Your OBS WebSocket password |
+
+4. Click **Salvar e conectar** (Save and connect).
+5. Start recording using OBS or your existing controls. The key will show the recording time.
+
+Enter only a hostname or IP address in the address field, without `ws://` or a port. For OBS on another computer, use that computer's address and allow access to the WebSocket port on your local network.
+
+## Display states
+
+| Status | Display | Indicator |
 | --- | --- | --- |
-| Endereço do OBS | Hostname or IP address only | `127.0.0.1` |
-| Porta | OBS WebSocket server port | `4455` |
-| Senha do WebSocket | Password from OBS | Your OBS WebSocket password |
+| Ready | `00:00:00` · Em espera | Gray |
+| Recording | `01:20:23` · Gravando | Red |
+| Paused | `01:20:23` · Pausado | Yellow |
+| Disconnected | `--:--:--` · Sem conexão | Gray |
+| Incorrect password | `--:--:--` · Senha inválida | Gray |
 
-7. Click **Salvar e conectar** (Save and connect).
-8. Start recording using OBS or your existing Ulanzi buttons. The timer should switch from **Em espera** to **Gravando**.
+The timer reads the recording timecode directly from OBS once per second. It follows the pause state supplied by OBS and resets to `00:00:00` when recording stops. It reconnects automatically after a disconnection.
 
-Enter only a hostname or IP address in the address field, without `ws://` or a port suffix. For OBS on another computer, enter that computer's address and ensure the WebSocket port is reachable on your trusted network. The client uses `ws://`; it does not implement a `wss://` connection option.
+The current settings interface and status labels are in Portuguese. Pressing the timer key has no effect on the recording.
 
-## Customize the display
+## Appearance
 
-Select the timer key in Ulanzi Studio to change:
+Select the timer key in Ulanzi Studio to customize:
 
 - **Fonte:** monospace, Arial, or Verdana.
-- **Tamanho do contador:** 16–34 pixels on the internal 144 × 144 canvas. The renderer reduces text size when necessary to fit.
+- **Tamanho do contador:** timer font size, from 16 to 34.
 - **Fundo / Texto:** background and timer text colors.
-- **Gravando / Pausado / Em espera:** recording, paused, and idle indicator/label colors.
+- **Gravando / Pausado / Em espera:** recording, paused, and idle colors.
 
-Click **Salvar e conectar** to apply the settings. Saving reconnects that key's OBS client. No key-press action is available.
+Click **Salvar e conectar** to apply your changes. Text is automatically resized when needed to fit the key.
 
 ## Troubleshooting
 
-| Symptom | What to check |
+| Problem | Solution |
 | --- | --- |
-| Plugin does not appear | Fully exit and reopen Ulanzi Studio. Verify the installation path and that `manifest.json` is directly inside the plugin folder. Check the Ulanzi Studio version. |
-| `Sem conexão` | Open OBS, enable its WebSocket server, and check the hostname, port, and any local firewall restriction. |
-| `Senha inválida` | Copy the WebSocket password from OBS again, then save the key settings. |
-| `Erro no OBS` | A protocol or request error occurred. Check the OBS WebSocket v5 server and wait for reconnection. |
-| Briefly outdated time | Updates are requested every second. Persistent loss of communication eventually changes the display to dashes after the request timeout. |
-| Paused recording | The display follows the timecode and pause state supplied by OBS. Check pause support in your OBS recording settings if pausing itself is unavailable. |
-| Pressing the key does nothing | Expected behavior: this plugin is a visual timer only. |
+| The plugin is missing from the action list | Fully close and reopen Ulanzi Studio. Check that `manifest.json` is directly inside the installed plugin folder and that your Studio version is 3.0.11 or later. |
+| The `Plugins` folder does not exist | Install and open Ulanzi Studio first, then check the path again. |
+| **Sem conexão** | Check that OBS is open, its WebSocket server is enabled, and the address and port match the OBS settings. |
+| **Senha inválida** | Copy the WebSocket password from OBS again and click **Salvar e conectar**. |
+| **Erro no OBS** | Check the OBS WebSocket server settings and wait for the automatic reconnection. |
+| The timer updates with a small delay | The display refreshes once per second. |
+| Pressing the key does nothing | The timer is a display; use your existing buttons to control OBS. |
 
 ## Update or uninstall
 
-To update, close Ulanzi Studio, run the installer from the new version, and reopen the app. Verify the key and its settings afterward.
+**Update:** close Ulanzi Studio, replace the plugin folder with the one from the latest release, and reopen the app. You can also run the PowerShell installer from the new release. Check your timer settings afterward.
 
-To uninstall, remove the timer action from your keys, exit Ulanzi Studio, and remove only the `com.ulanzi.obsrecordingtimer.ulanziPlugin` folder from its `Plugins` directory. Any timestamped backup folders created by the installer can be removed separately if no longer needed.
+**Uninstall:** remove the timer action from your keys, close Ulanzi Studio, and delete `com.ulanzi.obsrecordingtimer.ulanziPlugin` from its `Plugins` folder.
 
-## Privacy
+## Compatibility and privacy
 
-Connection settings, including the OBS password, are passed to Ulanzi Studio for local storage. The password field is masked, but this plugin does not encrypt the settings itself. Do not publish Ulanzi profile exports or screenshots that expose credentials.
+Built for the **Ulanzi D200X on Windows**. Other Ulanzi devices and macOS have not been tested. No Node.js installation is needed to use the plugin.
 
-The timer communicates with the OBS address you configure and the local Ulanzi Studio bridge. There is no analytics or external backend in the plugin's own code. SDK debug logging is disabled at runtime to keep settings out of those debug messages.
+Connection settings are stored locally by Ulanzi Studio. The plugin connects to your configured OBS server and the local Ulanzi Studio bridge. It has no analytics or external backend. Keep your OBS password out of shared profiles, screenshots, and logs. Connections use `ws://`.
 
 ## Development
 
-The plugin uses HTML, JavaScript, Canvas, browser WebSocket, and Web Crypto APIs inside Ulanzi Studio. The official Ulanzi SDK is already bundled, so no `npm install` is required.
+Clone the repository:
 
-```text
-com.ulanzi.obsrecordingtimer.ulanziPlugin/
-├── manifest.json                 # Plugin and action registration
-├── plugin/
-│   ├── app.html                  # Main WebView entry
-│   ├── app.js                    # Ulanzi lifecycle and button rendering
-│   └── obs.js                    # OBS connection, authentication and polling
-├── property-inspector/           # Key settings interface
-├── resources/                    # Default icon
-├── libs/                         # Bundled official Ulanzi SDK
-└── SDK-LICENSE.txt
-scripts/
-├── install.ps1                   # Windows folder-copy installer
-└── package.ps1                   # ZIP release builder
-tests/
-└── obs.test.cjs                  # Automated tests with simulated WebSocket
+```powershell
+git clone https://github.com/gui-bus/Ulanzi-OBS-Recording-Timer.git
+cd Ulanzi-OBS-Recording-Timer
 ```
 
-Use a current Node.js version supporting `node --test`, Web Crypto, and the built-in globals used by the tests. The automated suite was run with Node.js 26.13.0.
+The plugin is plain HTML and JavaScript. The Ulanzi SDK is included in `libs/`; no dependency installation is needed.
+
+| Path | Purpose |
+| --- | --- |
+| `com.ulanzi.obsrecordingtimer.ulanziPlugin/plugin/obs.js` | OBS authentication, connection, and status polling |
+| `com.ulanzi.obsrecordingtimer.ulanziPlugin/plugin/app.js` | Ulanzi events and button rendering |
+| `com.ulanzi.obsrecordingtimer.ulanziPlugin/property-inspector/` | Key settings interface |
+| `scripts/install.ps1` | Windows installer |
+| `scripts/package.ps1` | Release packaging |
+| `tests/obs.test.cjs` | Protocol and display tests |
+
+With a current Node.js version installed, run:
 
 ```powershell
 npm test
 npm run build
 ```
 
-The build command requires Windows PowerShell and creates:
+The build runs on Windows and generates `dist/OBS-Recording-Timer-1.0.0.zip` and `dist/install.ps1`. To install from the source checkout, run:
 
-```text
-dist/
-├── OBS-Recording-Timer-1.0.0.zip
-└── install.ps1
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-The tests cover timer formatting, pause/idle/disconnection states, authentication, polling, recording-state events, reconnection, request timeouts, cleanup, and the absence of a key-press action. The WebSocket is simulated; the tests do not operate OBS or a physical keypad.
-
-For a hardware check, compare the button against OBS while recording, pause and resume through your existing controls, stop the recording, and close/reopen OBS to check reconnection.
+Tests use a simulated WebSocket to cover authentication, time formatting, recording states, reconnects, timeouts, and key behavior. To check changes on hardware, record, pause, resume, and stop through OBS, then restart OBS to verify reconnection.
 
 ## Contributing
 
-Issues and pull requests are welcome. For a bug report, include your device, operating system, Ulanzi Studio version, OBS version, observed behavior, and reproduction steps. Remove passwords and other private information from screenshots and logs.
+Issues and pull requests are welcome. Include your device, Windows version, Ulanzi Studio version, OBS version, and steps to reproduce when reporting a bug. Run `npm test` before submitting behavior changes. Keep the timer action display-only.
 
-Keep the action display-only, run `npm test` when changing behavior, and explain which hardware or operating systems you tested.
+## License
 
-## Publishing a release
+[Apache License 2.0](LICENSE). Includes the [official Ulanzi SDK](https://github.com/UlanziTechnology/UlanziDeckPlugin-SDK); see [third-party notices](THIRD_PARTY_NOTICES.md). Uses the [OBS WebSocket v5 protocol](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md).
 
-1. Commit the source, both READMEs, `LICENSE`, and `THIRD_PARTY_NOTICES.md` to your GitHub repository.
-2. Run `npm test` and `npm run build`.
-3. Create a GitHub release for the matching version and attach both generated files from `dist/`.
-4. If changing the version, update `package.json`, the plugin manifest, the versioned ZIP filenames in the scripts, and the documentation together.
-
-`dist/`, `vendor/`, and `node_modules/` are excluded from Git. The bundled `libs/` directory is part of the plugin and must be committed. The `private` field in `package.json` prevents accidental npm publishing; it does not prevent publishing this repository on GitHub.
-
-## License and acknowledgments
-
-This project is distributed under the [Apache License 2.0](LICENSE). The official [UlanziDeckPlugin-SDK](https://github.com/UlanziTechnology/UlanziDeckPlugin-SDK) is included under its Apache-2.0 license, preserved in [SDK-LICENSE.txt](com.ulanzi.obsrecordingtimer.ulanziPlugin/SDK-LICENSE.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) for the exact upstream revision.
-
-The OBS integration follows the [OBS WebSocket v5 protocol](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md).
-
-This is an independent community project, not an official Ulanzi or OBS Studio plugin.
+An independent community plugin for Ulanzi and OBS Studio.
