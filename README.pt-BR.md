@@ -1,5 +1,7 @@
 # OBS Recording Timer para Ulanzi
 
+![Capa do projeto OBS Recording Timer para Ulanzi](docs/images/obs-recording-timer-cover.png)
+
 [English](README.md) | [Português](README.pt-BR.md)
 
 Acompanhe o tempo de gravação do OBS em um botão do Ulanzi D200X, sem precisar alternar de janela durante seus vídeos.

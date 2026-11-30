@@ -1,5 +1,7 @@
 # OBS Recording Timer for Ulanzi
 
+![OBS Recording Timer for Ulanzi project cover](docs/images/obs-recording-timer-cover.png)
+
 [English](README.md) | [Portuguese](README.pt-BR.md)
 
 Keep your OBS recording time on a Ulanzi D200X key while you record. See the elapsed time and recording status at a glance, without switching windows.
